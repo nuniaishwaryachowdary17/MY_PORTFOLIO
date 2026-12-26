@@ -1,0 +1,450 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #ffffff;
+  --color-navy: #141414;
+  --color-slate: #595959;
+  --color-sky: #a3ad87;
+  --color-mist: #efefef;
+  --color-pink: #d3a096;
+  --color-blush: #eceeea;
+  --color-sky-ink: #3d3d3d;
+  --color-pink-ink: #8a3f37;
+  --color-rule: #d6d6d6;
+  --font-display: 'Montserrat Variable', 'Montserrat Fallback', system-ui, sans-serif;
+  --font-sans: 'Montserrat Variable', 'Montserrat Fallback', system-ui, sans-serif;
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+}
+
+/* Metric-matched fallback keeps the layout still while the web font loads. */
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial');
+  size-adjust: 113%;
+}
+
+:root {
+  color-scheme: light;
+}
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.65;
+  font-variant-numeric: lining-nums;
+  overflow-x: clip;
+}
+p {
+  text-wrap: pretty;
+}
+::selection {
+  background: #d6d6d6;
+}
+:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-navy :focus-visible {
+  outline-color: #fff;
+}
+button,
+[role='button'] {
+  cursor: pointer;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4.5rem);
+}
+@utility section-y {
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+@utility h-display {
+  font-weight: 800;
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+@utility h-item {
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+@utility script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+}
+@utility panel {
+  background: var(--color-mist);
+  border-radius: 28px;
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 650;
+  line-height: 1.2;
+  border: 1.5px solid var(--color-navy);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+@utility btn-solid {
+  background: var(--color-navy);
+  color: #fff;
+  &:hover {
+    background: #fff;
+    color: var(--color-navy);
+  }
+}
+@utility btn-line {
+  background: transparent;
+  color: var(--color-navy);
+  &:hover {
+    background: var(--color-navy);
+    color: #fff;
+  }
+}
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* Sized so the word fills the panel at every width. */
+.word {
+  font-size: min(13.2vw, 13.4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.word span {
+  display: inline-block;
+}
+
+.mask {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.12em 0.18em;
+  margin-block: -0.12em -0.18em;
+  vertical-align: top;
+}
+.mask > span {
+  display: inline-block;
+}
+
+@utility round {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: #fff;
+  transition: background-color 0.2s;
+  &:hover {
+    background: var(--color-slate);
+  }
+}
+
+/* A closed desktop folder. Its papers lift out on hover. */
+.folder {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  perspective: 700px;
+}
+.folder i {
+  position: absolute;
+  display: block;
+  border-radius: 10px;
+}
+.folder .back {
+  inset: 6% 0 0;
+  background: #c9c9c9;
+}
+.folder .tab {
+  left: 0;
+  top: -5%;
+  width: 44%;
+  height: 22%;
+  background: #c9c9c9;
+  border-radius: 10px 14px 0 0;
+}
+.folder .sheet {
+  inset: 26% 9% 8%;
+  overflow: clip;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.folder .front {
+  inset: 22% 0 0;
+  background: linear-gradient(#e9e9e9, #dcdcdc);
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+a:focus-visible .folder .front {
+  transform: rotateX(-28deg);
+}
+a:focus-visible .folder .sheet {
+  transform: translateY(-46%) rotate(-3deg);
+}
+@media (hover: hover) {
+  a:hover .folder .front {
+    transform: rotateX(-28deg);
+  }
+  a:hover .folder .sheet {
+    transform: translateY(-46%) rotate(-3deg);
+  }
+}
+
+.phone {
+  overflow: clip;
+  aspect-ratio: 9 / 18.5;
+  border: 7px solid #141414;
+  border-radius: 30px;
+  background: #141414;
+  box-shadow: 0 24px 44px -18px rgb(0 0 0 / 0.45);
+}
+.phone > div {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: 22px;
+}
+.phone > div::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 2.5%;
+  width: 28%;
+  height: 3.2%;
+  border-radius: 99px;
+  background: #141414;
+  transform: translateX(-50%);
+}
+.shot {
+  position: relative;
+  overflow: clip;
+  border-radius: 16px;
+}
+.laptop {
+  border: 10px solid #141414;
+  border-top-width: 14px;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+}
+.laptop-base {
+  position: relative;
+  height: 18px;
+  margin-inline: -4.5%;
+  border-radius: 3px 3px 18px 18px;
+  background: linear-gradient(#e2e2e2, #a9a9a9);
+}
+.laptop-base::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 14%;
+  height: 7px;
+  border-radius: 0 0 8px 8px;
+  background: #8f8f8f;
+  transform: translateX(-50%);
+}
+@media (max-width: 1023px) {
+  .laptop-base {
+    margin-inline: -1.5%;
+  }
+}
+@media (max-width: 640px) {
+  .laptop {
+    border-width: 7px;
+    border-top-width: 10px;
+    border-radius: 14px 14px 0 0;
+  }
+  .laptop-base {
+    height: 12px;
+  }
+}
+
+.polaroid {
+  position: relative;
+  padding: 5% 5% 16%;
+  background: #fff;
+  box-shadow: 0 18px 34px -14px rgb(0 0 0 / 0.4);
+  transform: rotate(-8deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.polaroid-stack {
+  position: relative;
+  isolation: isolate;
+}
+.polaroid-stack::before,
+.polaroid-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid #a9a9a9;
+  background: #fff;
+}
+.polaroid-stack::before {
+  transform: rotate(-3deg) translate(4%, 3%);
+}
+.polaroid-stack::after {
+  transform: rotate(2deg) translate(6%, 5%);
+}
+.polaroid:hover {
+  transform: rotate(-3deg) scale(1.03);
+}
+
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: grab;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--color-navy);
+  border-radius: 3px;
+}
+.slider::-moz-range-track {
+  height: 6px;
+  background: var(--color-navy);
+  border-radius: 3px;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--color-pink);
+  border: 3px solid var(--color-navy);
+}
+.slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-pink);
+  border: 3px solid var(--color-navy);
+}
+
+.packet {
+  animation: packet 2.4s linear infinite;
+}
+@keyframes packet {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+/* Opening: the letters rise, then the name is written across them. */
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(45%);
+    opacity: 0;
+  }
+}
+.write {
+  animation: write 1.5s 0.65s cubic-bezier(0.5, 0.1, 0.3, 1) both;
+}
+@keyframes write {
+  from {
+    clip-path: inset(-40% 100% -60% -5%);
+  }
+  to {
+    clip-path: inset(-40% -10% -60% -5%);
+  }
+}
+/* The photo swings in from its paper clip. */
+@supports (animation-timeline: view()) {
+  .drop {
+    transform-origin: 80% 0;
+    animation: drop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateY(-60px) rotate(22deg);
+  }
+  60% {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: none;
+  }
+}
+.shot img {
+  transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .shot:hover img {
+    scale: 1.08;
+  }
+}
+
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  canvas,
+  nav {
+    display: none !important;
+  }
+}
